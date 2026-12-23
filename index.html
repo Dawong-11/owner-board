@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>京东投放 · 待 Owner 处理看板（2026-12-23）</title>
 <style>
 :root{
   --bg:#f4f5f7; --panel:#ffffff; --line:#e5e7eb; --text:#1f2328; --muted:#7b8491;
-  --approve:#d14343; --decide:#b7791f; --confirm:#2563eb; --verify:#2f7d4f; --info:#7c5cbf;
+  --rule:#7c5cbf; --approve:#d14343; --decide:#b7791f; --confirm:#2563eb; --verify:#2f7d4f; --info:#7c5cbf;
   --hover:#fafbfc;
 }
 *{box-sizing:border-box}
@@ -21,11 +22,19 @@ h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
 .urgent-line{margin-top:6px;font-size:13px}
 .urgent-line a{color:var(--approve);font-weight:600}
 .urgent-line a:hover{text-decoration:underline}
+.quick-links{margin-top:6px;font-size:12px;color:var(--muted)}
+.quick-links a{color:#2563eb}
 .tabs{display:flex;gap:4px;margin-top:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .tab{border:0;background:none;padding:7px 12px;font:13px/1 inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;position:relative;top:1px}
 .tab:hover{color:var(--text)}
 .tab.on{color:var(--text);border-bottom-color:var(--text)}
 .tab .n{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:3px}
+.rule-col{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.rule-col .col-head{height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);background:#fff}
+.rule-col .col-head .dot{width:8px;height:8px;border-radius:50%;background:var(--rule);flex:0 0 auto}
+.rule-col .col-head .t{font-size:13px;font-weight:600}
+.rule-col .col-head .n{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rule-col .cards{padding:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;align-items:start}
 #board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:start}
 .col{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-height:120px}
 .col-head{height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);border-top:3px solid var(--c);background:#fff}
@@ -40,26 +49,23 @@ h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
 .code{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);letter-spacing:.2px}
 .badge{font-size:10px;line-height:1.4;padding:1px 5px;border-radius:3px;background:#f1f3f5;color:var(--muted)}
 .badge.hot{background:#fdecec;color:var(--approve);font-weight:600}
+.badge.ruleb{background:#f0ebfa;color:#6b4fa8;font-weight:600}
+.badge.need{background:#fff4e5;color:#b7791f;font-weight:600}
 .card-title{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--text)}
 .card:hover .card-title{color:#0b5cad}
 .act{font-size:12.5px;color:#3d4652;margin-top:4px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:11.5px;color:var(--muted)}
 .meta .due{color:#a33a3a}
 .meta .def{color:#3f5d43}
-.col.solo{grid-column:1/-1}
-.col.solo .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}
 footer{margin-top:12px;color:var(--muted);font-size:11.5px;line-height:1.6}
 footer a{color:#2563eb}
 footer a:hover{text-decoration:underline}
-@media(max-width:1280px){
-  #board{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .col.solo .cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-}
+@media(max-width:1280px){#board{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1024px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
   #board{grid-template-columns:1fr}
   .wrap{padding:10px}
-  .col.solo .cards{grid-template-columns:1fr}
+  .rule-col .cards{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -68,183 +74,179 @@ footer a:hover{text-decoration:underline}
   <header class="top">
     <div class="top-row">
       <h1>京东投放 · 待 Owner 处理看板</h1>
-      <span class="sub">2026-12-23 · 数据截至 14:30（Asia/Shanghai）</span>
+      <span class="sub">2026-12-23 · 数据截至 15:30（Asia/Shanghai）</span>
     </div>
-    <div class="urgent-line">涉及 <b>9 项</b>待 Owner 事项（19 张动作卡片）· 最紧急：<a href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">LC-7481 策略包 v2</a>，需今日 <b>18:30–19:30</b> 确认</div>
+    <div class="urgent-line">涉及 <b>12 项</b>待 Owner 事项（16 张动作卡片）· 最紧急：<a href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">LC-7481 策略包 v2 / 12 月目标口径 A/B</a>，需今日 <b>18:30–19:30</b> 确认；<b>口径/匹配规则待明确 5 项置顶</b></div>
+    <div class="quick-links">执行看板：<a href="https://jzt-dashboard-git.pages.dev/strategy-package/lc-7481/" target="_blank" rel="noopener">LC-7481 交互看板（支持看板内直接回复）</a> · 每 30 分钟随提醒同步 · 点击卡片跳转对应 MissionOS 任务</div>
     <div class="tabs" role="tablist">
-      <button class="tab on" data-filter="all">全部<span class="n">19</span></button>
-      <button class="tab" data-filter="approve">待审批<span class="n">3</span></button>
-      <button class="tab" data-filter="decide">待决策<span class="n">5</span></button>
-      <button class="tab" data-filter="confirm">待确认<span class="n">4</span></button>
-      <button class="tab" data-filter="verify">待校验交付<span class="n">5</span></button>
-      <button class="tab" data-filter="info">待补充信息<span class="n">2</span></button>
+      <button class="tab on" data-filter="all">全部<span class="n">16</span></button>
+      <button class="tab" data-filter="rule">口径/匹配规则<span class="n">5</span></button>
+      <button class="tab" data-filter="approve">待审批<span class="n">2</span></button>
+      <button class="tab" data-filter="decide">待决策<span class="n">2</span></button>
+      <button class="tab" data-filter="confirm">待确认<span class="n">3</span></button>
+      <button class="tab" data-filter="verify">待校验交付<span class="n">3</span></button>
+      <button class="tab" data-filter="info">待补充信息<span class="n">1</span></button>
     </div>
   </header>
 
-  <div id="board">
+  <section class="rule-col" data-col="rule">
+    <div class="col-head"><span class="dot"></span><span class="t">【需 Owner 明确口径/匹配规则】（置顶）</span><span class="n">5</span></div>
+    <div class="cards">
+      <a class="card urgent" href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">
+        <div class="card-top"><span class="code">LC-7481</span><span class="badge hot">紧急</span><span class="badge ruleb">口径/审批</span><span class="badge">策略优化</span></div>
+        <div class="card-title">12 月目标口径 A/B + 测算规则二选一</div>
+        <div class="act">A 维持 LC-7006/6604 现有基线 / B 采用 SOP 重算候选（差异对照见执行看板与附件）；同含母婴/低温 &gt;20% 冲突规则、GAP-S5 ROI 弹性、GAP-S6 巨大变化定义、DIFF-01/02 不摊派、10 项人工判断清单</div>
+        <div class="meta"><span class="due">截止：今日 18:30–19:30</span><span class="def">推荐/默认：A</span></div>
+      </a>
+      <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
+        <div class="card-top"><span class="code">LC-7479</span><span class="code">LC-7481</span><span class="code">LC-7480</span><span class="badge ruleb">口径</span><span class="badge need">待 Agent 补方案</span></div>
+        <div class="card-title">11 月 by 品销售基数 + 券前/券后/单量口径</div>
+        <div class="act">商智 11 月 MTD by 品（券前→按 D 折券后、×30/25 外推）vs 预算表 T/U（券后）；推荐自营用商智、POP 维持店铺层；统一券口径与“店铺级单量用交易概况、单品用成交商品件数”；催办数据运营/策略优化 16:30 前补方案对比</div>
+        <div class="meta"><span class="due">建议随 LC-7481 今日 18:30–19:30 明确</span><span class="def">默认：暂维持 T/U 标注、POP 仅店铺层</span></div>
+      </a>
+      <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
+        <div class="card-top"><span class="code">LC-7479</span><span class="code">LC-7481</span><span class="badge ruleb">匹配规则</span><span class="badge need">待 Agent 补方案</span></div>
+        <div class="card-title">POP 预算表品名 ↔ 商智 SKU 匹配（GAP-08 / GAP-11）</div>
+        <div class="act">POP 预算表 SKU 为品名文本、商智为 SKU 维度，无法自动 join；①今日 POP 维持店铺层、by 品留空不猜测（推荐）②业务补品名→SKU/SPU 映射后再对账 ③文本/人工匹配（风险高）；催办数据运营 16:30 前补方案对比与映射缺口</div>
+        <div class="meta"><span class="due">建议随 LC-7481 今日 18:30–19:30 明确</span><span class="def">默认：POP 仅店铺层、未命中单列不摊派</span></div>
+      </a>
+      <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
+        <div class="card-top"><span class="code">LC-7479</span><span class="code">LC-7481</span><span class="badge ruleb">口径选版</span></div>
+        <div class="card-title">12 月预算表选版与旧预算排除（GAP-S3）</div>
+        <div class="act">常用文件夹`【预算v7】京东12月.xlsx`（推荐）vs 钉钉文档`（预估宝宝酸奶）【预算v7】京东12月*.xlsx`；旧预算/11 月/非标准命名排除规则确认并留档</div>
+        <div class="meta"><span class="due">建议：今日 18:30 前</span><span class="def">默认：常用/预算v7；不采用预估值版</span></div>
+      </a>
+      <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-71d8-70c3-90da-05060dcb31c7" target="_blank" rel="noopener">
+        <div class="card-top"><span class="code">LC-7481</span><span class="code">LC-7484</span><span class="code">LC-7006</span><span class="badge ruleb">合规口径</span><span class="badge need">待 Agent 补方案</span></div>
+        <div class="card-title">竞品词 / 竞品人群合规规则与白名单</div>
+        <div class="act">品牌追击 2 条计划及竞品词/人群是否解冻；需品牌保护名单、合规词库、词来源与平台规则；未确认前维持冻结；催办策略优化/风控 16:30 前补合规处理建议与白名单缺口清单</div>
+        <div class="meta"><span class="due">建议：12/24 10:20 首单 / 18:00 第二单前</span><span class="def">默认：继续冻结、不动作不删除</span></div>
+      </a>
+    </div>
+  </section>
 
+  <div id="board">
     <section class="col" data-col="approve" style="--c:var(--approve)">
-      <div class="col-head"><span class="dot"></span><span class="t">待审批</span><span class="n">3</span></div>
+      <div class="col-head"><span class="dot"></span><span class="t">待审批</span><span class="n">2</span></div>
       <div class="cards">
-        <a class="card urgent" href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7481</span><span class="badge hot">紧急</span><span class="badge">策略优化</span></div>
-          <div class="card-title">12 月月度策略包 v2（SOP 复核重算稿）</div>
-          <div class="act">审批二选一：A 维持 LC-7006/6604 现有基线，或 B 采用 SOP 重算候选基线（差异见任务评论/附件）</div>
-          <div class="meta"><span class="due">截止：今日 18:30–19:30</span><span class="def">默认：A</span></div>
-        </a>
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-bcef-76c7-ba7c-22b4f88e1786" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7487</span><span class="badge">计划统筹</span></div>
-          <div class="card-title">LC-6976 确认单 / LC-6980 试点</div>
-          <div class="act">回复确认单 Q1–Q6；确认 LC-6980 试点调整包 v0.1（18 个操作）是否进入 L2 审批</div>
-          <div class="meta"><span class="due">建议：12/24 09:30 前</span><span class="def">默认：不写入，试点挂起</span></div>
+          <div class="card-top"><span class="code">LC-7487</span><span class="code">LC-6980</span><span class="badge">计划统筹</span></div>
+          <div class="card-title">LC-6980 试点调整包 v0.1 L2 审批</div>
+          <div class="act">自营低温存量计划「希腊酸奶500大师装」共 18 个操作（1 项日预算上调 + 1 项关键词暂停 + 16 项人群溢价调整）；是否确认进入 Owner L2 审批</div>
+          <div class="meta"><span class="due">建议：12/24 09:30 前</span><span class="def">默认：保持 L1 草案挂起，不写入</span></div>
         </a>
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-71d8-70c3-90da-05060dcb31c7" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7484</span><span class="badge">风控</span></div>
-          <div class="card-title">风控业务监控 v1 + 前台链接巡检</div>
-          <div class="act">#6 深折授权：低温POP 1 个在投 SKU 售价/划线价比值偏低，是否授权为活动价</div>
-          <div class="meta"><span class="due">最晚：12/24 10:20 前</span><span class="def">默认：未确认前挂起</span></div>
+          <div class="card-top"><span class="code">LC-7484</span><span class="badge">风控</span><span class="badge hot">新增 #9</span></div>
+          <div class="card-title">活动价授权：#6 深折 / #9 价格下跌</div>
+          <div class="act">#6 低温POP 1 个在投 SKU 深折（售价/划线价比值偏低）；#9 新增 母婴自营 1 个在投 SKU 价格较上轮下跌（触发 10%–20% 区间规则）；是否授权为活动价（具体数值见 LC-7484 评论/附件）</div>
+          <div class="meta"><span class="due">最晚：12/24 10:20 前</span><span class="def">默认：未确认前挂起、不判违规不调价</span></div>
         </a>
       </div>
     </section>
 
     <section class="col" data-col="decide" style="--c:var(--decide)">
-      <div class="col-head"><span class="dot"></span><span class="t">待决策</span><span class="n">5</span></div>
+      <div class="col-head"><span class="dot"></span><span class="t">待决策</span><span class="n">2</span></div>
       <div class="cards">
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7481</span><span class="badge">策略优化</span></div>
-          <div class="card-title">冲突规则 P1（>20%）</div>
-          <div class="act">母婴自营/低温自营：ROI 反向调整 vs 投放 GMV 占比持平，二选一</div>
-          <div class="meta"><span class="due">随 LC-7481 确认</span><span class="def">默认：随 A 按现有基线</span></div>
-        </a>
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-71d8-70c3-90da-05060dcb31c7" target="_blank" rel="noopener">
           <div class="card-top"><span class="code">LC-7484</span><span class="badge">风控</span></div>
-          <div class="card-title">预订口径确认 #7</div>
-          <div class="act">低温POP 37 个在投 SKU 显示「预订」（预计 12/31 前发货），是否属正常经营模式</div>
-          <div class="meta"><span class="due">最晚：12/24 12:20 前</span><span class="def">默认：维持观察级</span></div>
-        </a>
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7481</span><span class="code">LC-7484</span><span class="code">LC-7006</span><span class="badge">跨任务</span></div>
-          <div class="card-title">竞品词 / 竞品人群合规待核</div>
-          <div class="act">品牌追击 2 条计划及竞品词/竞品人群是否解冻；需确认品牌保护名单、白名单与合规依据</div>
-          <div class="meta"><span class="due">建议：12/24 10:20 前</span><span class="def">默认：继续冻结</span></div>
+          <div class="card-title">预订口径确认 #7（持续）</div>
+          <div class="act">低温POP 37 个在投 SKU 前台显示「预订」（预计 12/31 前发货），是否属正常经营模式</div>
+          <div class="meta"><span class="due">最晚：12/24 12:20 前</span><span class="def">默认：维持观察级、不升 P0</span></div>
         </a>
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2978b-af29-714f-9ac2-6e8a4423e07d" target="_blank" rel="noopener">
           <div class="card-top"><span class="code">LC-7006</span><span class="code">LC-7484</span><span class="code">LC-7480</span><span class="code">LC-7483</span><span class="badge">跨任务</span></div>
           <div class="card-title">12-22 22:20 末轮巡检是否补跑</div>
-          <div class="act">末轮因唤醒延误未执行，是否补跑（如补跑须标注“补跑轮”，不得冒充正常轮次）</div>
-          <div class="meta"><span class="due">建议：12/24 10:20 前</span><span class="def">默认：不补跑</span></div>
-        </a>
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-bcef-76c7-ba7c-22b4f88e1786" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7487</span><span class="code">LC-6980</span><span class="badge">计划统筹</span></div>
-          <div class="card-title">LC-6980 试点调整包 v0.1</div>
-          <div class="act">自营低温存量计划「希腊酸奶500大师装」18 个操作，是否确认进入 Owner L2 审批</div>
-          <div class="meta"><span class="due">建议：12/24 09:30 前</span><span class="def">默认：L1 草案挂起</span></div>
+          <div class="act">末轮因唤醒延误未执行，是否补跑（如补跑须明确标注“补跑轮”，不得冒充正常轮次）</div>
+          <div class="meta"><span class="due">建议：12/24 10:20 前</span><span class="def">默认：不补跑、如实留痕</span></div>
         </a>
       </div>
     </section>
 
     <section class="col" data-col="confirm" style="--c:var(--confirm)">
-      <div class="col-head"><span class="dot"></span><span class="t">待确认</span><span class="n">4</span></div>
+      <div class="col-head"><span class="dot"></span><span class="t">待确认</span><span class="n">3</span></div>
       <div class="cards">
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7479</span><span class="badge">数据运营</span></div>
-          <div class="card-title">预算表选版 + DIFF-01 口径</div>
-          <div class="act">按 `常用/【预算v7】京东12月.xlsx` 还是「预估宝宝酸奶」版；by 品目标合计 vs 店铺目标差额是否不摊派不重算</div>
-          <div class="meta"><span class="due">建议：随 LC-7481 一并确认</span><span class="def">默认：常用/预算v7，不摊派</span></div>
+        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-bcef-76c7-ba7c-22b4f88e1786" target="_blank" rel="noopener">
+          <div class="card-top"><span class="code">LC-7487</span><span class="code">LC-6976</span><span class="badge">计划统筹</span></div>
+          <div class="card-title">LC-6976 确认单 Q1–Q6</div>
+          <div class="act">新建计划/单元/人群包结构、参考预算与出价上限、P0/P1/P2/暂停清单、溢价设置、12 月人群定向收缩原因及与全站智能推广是否重叠、“人群洞察与应用”新技能排期</div>
+          <div class="meta"><span class="due">建议：12/24 09:30 前</span><span class="def">默认：按附件建议项；未确认不创建不写入</span></div>
         </a>
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7481</span><span class="badge">策略优化</span></div>
-          <div class="card-title">DIFF-02 / 人工判断清单 / 缺口</div>
-          <div class="act">确认 DIFF-02 费用差额不摊派不重算、10 项人工判断清单、GAP-S3/S5/S6 定义</div>
-          <div class="meta"><span class="due">截止：今日 18:30–19:30</span><span class="def">默认：按候选备注固化</span></div>
+        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-1cc0-7500-a79e-68958fc58f3c" target="_blank" rel="noopener">
+          <div class="card-top"><span class="code">LC-7480</span><span class="badge">复盘分析</span></div>
+          <div class="card-title">复盘 v2 初稿/候选口径确认</div>
+          <div class="act">复盘结果确认门：v2 已标初稿/候选待 Owner 确认；&gt;5% 异动清单为临时代理参考，待按 K2 口径重算正式清单；确认前不得作为正式策略输入</div>
+          <div class="meta"><span class="due">任务截止今日 16:30 · 已交付</span><span class="def">默认：确认初稿口径，随 LC-7481 一并确认</span></div>
         </a>
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-5e3d-7d5b-a9b1-fdb53e1470e7" target="_blank" rel="noopener">
           <div class="card-top"><span class="code">LC-7483</span><span class="badge">盯盘诊断</span></div>
           <div class="card-title">盯盘样本门槛 / 判红规则默认值</div>
-          <div class="act">确认店铺 100/2、计划 30/2、产品 200/5 样本门槛；白天只观察、20:20/22:20 日终判红、同计划告警合并</div>
-          <div class="meta"><span class="due">今日 16:20 首版（不阻塞）</span><span class="def">默认：接受首版阈值</span></div>
-        </a>
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-1cc0-7500-a79e-68958fc58f3c" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7480</span><span class="badge">复盘分析</span></div>
-          <div class="card-title">复盘 v2 初稿/候选口径</div>
-          <div class="act">确认 v2 为初稿/候选；>5% 异动清单为临时代理参考，待 LC-7479 v2 到位后重算</div>
-          <div class="meta"><span class="due">今日 16:30</span><span class="def">默认：确认初稿口径</span></div>
+          <div class="act">确认店铺 100/2、计划 30/2、产品 200/5 样本门槛；白天只观察、20:20/22:20 日终判红、同计划告警合并、红色仅 P0/P1 摘要路由</div>
+          <div class="meta"><span class="due">今日 16:20 首版 · 已生效</span><span class="def">默认：接受首版阈值，可后续调整</span></div>
         </a>
       </div>
     </section>
 
     <section class="col" data-col="verify" style="--c:var(--verify)">
-      <div class="col-head"><span class="dot"></span><span class="t">待校验交付</span><span class="n">5</span></div>
+      <div class="col-head"><span class="dot"></span><span class="t">待校验交付</span><span class="n">3</span></div>
       <div class="cards">
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
           <div class="card-top"><span class="code">LC-7479</span><span class="badge">数据运营</span></div>
           <div class="card-title">数据包 + 12 月预算/目标基线 v2</div>
-          <div class="act">验收 v2：29 个分表，已补预算表来源/版本、销售预测 J/K/L、合同费比 D 列券口径、11 月 MTD by 品</div>
-          <div class="meta"><span class="due">今日 15:00 · 已交付 in_review</span></div>
-        </a>
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-1cc0-7500-a79e-68958fc58f3c" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7480</span><span class="badge">复盘分析</span></div>
-          <div class="card-title">11 月复盘 / 12 月策略输入 v2</div>
-          <div class="act">验收 v2：券前/券后口径、11 月全月实际（无外推）、预算表来源/版本；缺口 owner 见评论</div>
-          <div class="meta"><span class="due">今日 16:30 · 已交付 in_review</span></div>
-        </a>
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-5e3d-7d5b-a9b1-fdb53e1470e7" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7483</span><span class="badge">盯盘诊断</span></div>
-          <div class="card-title">盯盘口径修正 + 商智接入 v1</div>
-          <div class="act">验收 v1：14:20 起接手，16:20/18:20 观察轮，20:20/22:20 日终判红</div>
-          <div class="meta"><span class="due">今日 16:20 · 已交付生效</span></div>
+          <div class="act">验收 v2：3 附件 / 29 分表，已补预算表来源/版本、销售预测 J/K/L、合同费比 D 列券口径、11 月 MTD 5 店商智 by 品（11/1–11/25，SKU 级）、京准通 by 品；口径/匹配问题见上方口径组</div>
+          <div class="meta"><span class="due">今日 15:00 · 已交付 in_review</span><span class="def">默认：随 LC-7481 一并验收</span></div>
         </a>
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-8d0b-74bc-b575-f73686de9691" target="_blank" rel="noopener">
           <div class="card-top"><span class="code">LC-7485</span><span class="badge">执行专员</span></div>
           <div class="card-title">首单执行能力验证</div>
-          <div class="act">验收：5/5 账号登录有效、22/22 步沙箱演练通过、真实后台只读干跑通过；首单 12/24 L2 后首次真实写入</div>
-          <div class="meta"><span class="due">今日 17:00 · 已交付 in_review</span></div>
+          <div class="act">验收：5/5 账号登录有效且可打开计划编辑页、22/22 步沙箱演练通过、真实后台只读干跑通过；正式写入未触发，首单 12/24 Owner L2 后首次真实写入（先干跑、失败回滚/熔断）</div>
+          <div class="meta"><span class="due">今日 17:00 · 已交付 in_review</span><span class="def">默认：接受路径 A，可并入周五验收</span></div>
         </a>
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-71d8-70c3-90da-05060dcb31c7" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7484</span><span class="badge">风控</span></div>
-          <div class="card-title">风控监控 v1 + 前台链接巡检</div>
-          <div class="act">验收：规则/SOP、动作前置校验、93 行 SKU 清单、风险台账等；#8 售罄仍在投 P0 2 条（12/23 不动作，12/24 复核）</div>
-          <div class="meta"><span class="due">今日 16:00 · 已交付 in_review</span></div>
+          <div class="card-top"><span class="code">LC-7484</span><span class="badge">风控</span><span class="badge hot">P0 4 对象</span></div>
+          <div class="card-title">风控监控 v1 + 前台链接巡检（14:40 第 2 轮）</div>
+          <div class="act">验收：规则/SOP、动作前置校验、93 行 SKU 清单、台账；#8 知悉：P0 去重对象 4 个（低温自营计划 9461342341；母婴 SKU 100100270821、100296001412；低温 SKU 100149541144），12/23 只留档不动作，12/24 10:20/10:40 复核后走首单止损 + Owner L2</div>
+          <div class="meta"><span class="due">今日 16:00 · 已交付 in_review</span><span class="def">默认：无异议则接受验收</span></div>
         </a>
       </div>
     </section>
 
     <section class="col" data-col="info" style="--c:var(--info)">
-      <div class="col-head"><span class="dot"></span><span class="t">待补充信息</span><span class="n">2</span></div>
+      <div class="col-head"><span class="dot"></span><span class="t">待补充信息</span><span class="n">1</span></div>
       <div class="cards">
         <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-71d8-70c3-90da-05060dcb31c7" target="_blank" rel="noopener">
           <div class="card-top"><span class="code">LC-7484</span><span class="badge">风控</span></div>
           <div class="card-title">12 月活动日历 / 价盘 / 库存数据</div>
-          <div class="act">有则提供给风控监控（缺口输入，不阻塞监控）</div>
-          <div class="meta"><span>有则提供</span></div>
-        </a>
-        <a class="card" href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">
-          <div class="card-top"><span class="code">LC-7481</span><span class="code">LC-7484</span><span class="code">LC-7006</span><span class="badge">跨任务</span></div>
-          <div class="card-title">品牌保护名单 / 白名单 / 合规依据</div>
-          <div class="act">用于确认竞品词、竞品人群是否可解冻（词来源与平台使用规则）</div>
-          <div class="meta"><span class="due">建议：12/24 10:20 前</span><span class="def">默认：继续冻结</span></div>
+          <div class="act">有则提供给风控监控（缺口输入，不阻塞监控）；品牌保护名单/白名单见上方口径组</div>
+          <div class="meta"><span>有则提供</span><span class="def">不阻塞监控</span></div>
         </a>
       </div>
     </section>
-
   </div>
 
   <footer>
-    只读汇总自 <a href="https://mission.lechun.cc/lechun/issues/01a2a183-ea7f-73e3-9e19-f3283ed605d4" target="_blank" rel="noopener">LC-7505 Owner 待决策提醒</a> · 点击卡片跳转对应任务（MissionOS 需登录）· 具体数值与明细以对应任务评论/附件为准
+    只读汇总自 <a href="https://mission.lechun.cc/lechun/issues/01a2a183-ea7f-73e3-9e19-f3283ed605d4" target="_blank" rel="noopener">LC-7505 Owner 待决策提醒（15:30 更新）</a> · 点击卡片跳转对应任务（MissionOS 需登录）· 具体数值与方案明细以对应任务评论/附件为准 · 本看板每 30 分钟随提醒同步
   </footer>
 </div>
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var cols=[].slice.call(document.querySelectorAll('.col'));
+  var rule=document.querySelector('.rule-col');
+  var board=document.getElementById('board');
+  var cols=[].slice.call(document.querySelectorAll('#board .col'));
   function setFilter(f){
     tabs.forEach(function(t){ t.classList.toggle('on', t.dataset.filter===f); });
-    var solo = f!=='all';
-    cols.forEach(function(c){
-      var show = !solo || c.dataset.col===f;
-      c.style.display = show ? '' : 'none';
-      c.classList.toggle('solo', show && solo);
-    });
+    if(f==='all'){
+      rule.style.display='';
+      board.style.display='grid';
+      cols.forEach(function(c){ c.style.display=''; });
+    } else if(f==='rule'){
+      rule.style.display='';
+      board.style.display='none';
+    } else {
+      rule.style.display='none';
+      board.style.display='grid';
+      cols.forEach(function(c){ c.style.display = (c.dataset.col===f) ? '' : 'none'; });
+    }
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ setFilter(t.dataset.filter); }); });
 })();
