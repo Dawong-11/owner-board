@@ -77,15 +77,15 @@ footer a:hover{text-decoration:underline}
   <header class="top">
     <div class="top-row">
       <h1>京东投放 · 待 Owner 处理看板</h1>
-      <span class="sub">2026-12-23 · 数据截至 16:00（Asia/Shanghai）</span>
+      <span class="sub">2026-12-23 · 数据截至 16:30（Asia/Shanghai）</span>
     </div>
-    <div class="gate-alert"><b>【顺序闸门生效｜当前停留：LC-7479】</b> Owner 15:57 新规：按任务排序逐项执行，未明确说“可以进行下一项 74XX”前不允许自动运行下一项。调度已停用 LC-7482 / LC-7484 cron / LC-7486 / LC-7490 的自动唤醒；后续 74XX 任务暂停，等待 Owner 逐项放行（先闭环 LC-7479 → 明确回复「可以进行下一项 LC-7480」）。</div>
-    <div class="urgent-line">涉及 <b>12 项</b>待 Owner 事项（17 张动作卡片）· 最紧急：<a href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">LC-7479</a> GAP-11 SKU→ERP 映射规则 / GAP-08 POP 品名↔SKU 匹配 / 闭环并放行 LC-7480；<b>口径/匹配规则待明确置顶</b></div>
+    <div class="gate-alert"><b>【顺序闸门生效｜当前停留：LC-7479】</b> Owner 15:57 新规：按任务排序逐项执行，未明确说“可以进行下一项 74XX”前不允许自动运行下一项。调度已停用 LC-7482 / LC-7484 cron / LC-7486 / LC-7490 的自动唤醒；后续 74XX 任务暂停。LC-7479 进展：Owner 已确认 GAP-07、GAP-09（直接按商智经营模式筛选）；GAP-08/11 数据运营已于 16:09/16:29 给出 SKU→ERP 映射方案与审核附件，待 Owner 拍板 A–E 并确认闭环，再明确回复「可以进行下一项 LC-7480」。</div>
+    <div class="urgent-line">涉及 <b>16 项</b>待 Owner 事项（16 张动作卡片）· 最紧急：<a href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">LC-7479</a> GAP-08/GAP-11 SKU→ERP 映射方案拍板（A–E）/ 闭环并放行 LC-7480；<b>口径/匹配规则待明确置顶</b></div>
     <div class="quick-links">执行看板：<a href="https://jzt-dashboard-git.pages.dev/strategy-package/lc-7481/" target="_blank" rel="noopener">LC-7481 交互看板（支持看板内直接回复，待放行后推进）</a> · 每 30 分钟随提醒同步 · 点击卡片跳转对应 MissionOS 任务</div>
     <div class="tabs" role="tablist">
-      <button class="tab on" data-filter="all">全部<span class="n">17</span></button>
+      <button class="tab on" data-filter="all">全部<span class="n">16</span></button>
       <button class="tab" data-filter="gate">当前闸门/放行<span class="n">1</span></button>
-      <button class="tab" data-filter="rule">口径/匹配规则<span class="n">6</span></button>
+      <button class="tab" data-filter="rule">口径/匹配规则<span class="n">5</span></button>
       <button class="tab" data-filter="approve">待审批<span class="n">2</span></button>
       <button class="tab" data-filter="decide">待决策<span class="n">2</span></button>
       <button class="tab" data-filter="confirm">待确认<span class="n">3</span></button>
@@ -100,26 +100,20 @@ footer a:hover{text-decoration:underline}
       <a class="card urgent" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
         <div class="card-top"><span class="code">LC-7479</span><span class="badge hot">紧急 · 阻断后续</span><span class="badge">数据运营</span></div>
         <div class="card-title">LC-7479 验收闭环 + 明确放行「可以进行下一项 LC-7480」</div>
-        <div class="act">数据运营已于 15:51 逐项回复 Owner 15:48 的 GAP-07～GAP-11 五问，并附《LC-7479_SKU-ERP产品映射模板+待审核清单.xlsx》（5 分表）。闭环要点：① GAP-11 / GAP-08 口径与映射规则拍板（见上方口径组卡片）；② GAP-07：商智商品明细按 SKU 下载已跑通并完成 11 月 MTD 补数对账，确认是否纳入日常自动下载/存档（含经营模式筛选）；③ GAP-09：下载前按经营模式筛选中自营/POP 已采纳；④ GAP-10 数据运营已澄清为“商品明细成交单量不可跨 SKU 汇总”、无需映射；⑤ DIFF-01（by 品目标合计 vs 店铺目标差额是否维持不摊派不重算）与预算表选版（常用/预算v7 vs 预估宝宝酸奶版）确认。完成后请在 OS 明确回复：「可以进行下一项 LC-7480」。</div>
-        <div class="meta"><span class="due">截止：请您定（当前阻断全部后续 74XX）</span><span class="def">默认：保持暂停、不自动推进下一项</span></div>
+        <div class="act">最新进展：Owner 已确认 GAP-07（本次已跑通、后续固化自动下载）与 GAP-09（店铺区分直接按商智经营模式筛选，不用映射表归属店铺）；数据运营 16:09/16:29 已就 GAP-08/GAP-11 给出《SKU→ERP 产品映射方案》（分 3 步：建唯一 ERP 口径主表 → 自营先回填、POP 与未映射出候选清单 → 归集规则与校验），附《LC-7479_映射口径核对与ERP方案_供审核.xlsx》（00–03 分表）与《LC-7479_SKU-ERP产品映射模板+待审核清单.xlsx》；并澄清当前 v2 的 by 品是京准通口径、不是 ERP 口径。闭环仍需：① 拍板上方 GAP-08/11 的 A–E 五件事；② DIFF-01（by 品目标合计 vs 店铺目标差额是否维持不摊派不重算）；③ 预算表选版（常用/预算v7 vs 预估宝宝酸奶版）；④ 确认 LC-7479 可闭环后，明确回复：「可以进行下一项 LC-7480」。</div>
+        <div class="meta"><span class="due">截止：请您定（当前阻断全部后续 74XX）</span><span class="def">默认：保持暂停、不自动推进下一项；未映射不补 0 不估算</span></div>
       </a>
     </div>
   </section>
 
   <section class="wide-col" data-col="rule" style="--c:var(--rule)">
-    <div class="col-head"><span class="dot"></span><span class="t">【需 Owner 明确口径/匹配规则】（置顶）</span><span class="n">6</span></div>
+    <div class="col-head"><span class="dot"></span><span class="t">【需 Owner 明确口径/匹配规则】（置顶）</span><span class="n">5</span></div>
     <div class="cards">
       <a class="card urgent" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
-        <div class="card-top"><span class="code">LC-7479</span><span class="badge hot">紧急</span><span class="badge ruleb">匹配规则</span><span class="badge">数据运营</span></div>
-        <div class="card-title">GAP-11 SKU→ERP 产品映射规则 + 主数据输入</div>
-        <div class="act"><b>问题与影响：</b>商智 11 月 MTD 5 店商品明细 549 个店铺×SKU 行中，现有映射命中 336 行、未命中 213 行（其中有成交 47 行：低温自营 7 / POP低温 27 / POP常温 13）；同一产品多口味/多规格/组合装/一SKU多产品无法准确归集，影响 by 品销售、预算、投放三源对齐。<br><b>可选方案：</b>①<b>推荐</b> 以 ERP 为唯一产品主数据（ERP名称+产品线为主键、SKU 作明细挂靠保留口味/规格属性，产品名称取 ERP名称）；数据运营先按现有映射+预算表 ERP 名称生成候选匹配清单（含差异/置信度），业务/Owner 审核确认后生效；组合装/礼盒默认整盒归指定 ERP 主产品，未定规则前不摊派。优：口径统一可复用可审计；劣：依赖业务审核；下游：LC-7479 重算 by 品，LC-7480/7481 后续重算；成本：中。② 业务/IT 直接提供 ERP 现成导出「京东SKU↔ERP物品code/ERP名称/产品线/规格」，数据运营清洗对齐。优：最权威最快；劣：依赖业务导出；下游：可立即重算；成本：低-中。③ 仅按现有映射、未映射单列且不重算。优：零成本零改动；劣：47 行有成交 SKU 无法归集、偏差持续；下游：by 品口径不完整；成本：低。<br><b>需 Owner 拍板的准确规则：</b>是否确认「ERP产品名称+产品线」为唯一产品主键（SKU 为明细、口味/规格为二级属性）；组合装/礼盒取“整盒归指定 ERP 主产品”还是“拆子 SKU 按数量/比例分摊”；一 SKU 多产品/跨产品线主归属或分摊比例；由业务提供 ERP 导出文件还是授权数据运营先出候选匹配清单再审核。附件模板 01_映射主表模板 / 02_GAP-11_未映射SKU（213 行）。</div>
-        <div class="meta"><span class="due">截止：立即（阻断 LC-7479 闭环与后续放行）</span><span class="def">默认：未确认前不猜测、未映射单列不补 0 不估算</span></div>
-      </a>
-      <a class="card urgent" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
-        <div class="card-top"><span class="code">LC-7479</span><span class="badge hot">紧急</span><span class="badge ruleb">匹配规则</span><span class="badge">数据运营</span></div>
-        <div class="card-title">GAP-08 POP 预算表品名 ↔ 商智 SKU / ERP 匹配</div>
-        <div class="act"><b>问题与影响：</b>POP 预算表 `【输入】销售预测` 共 49 行（POP低温 19 + POP常温 30），SKU 列为品名文本（如宝宝酸奶80g）非京东 SKU 编码；商智 POP 两店商品明细按 SKU 导出共 336 行；两者无法自动 join，当前未生成 POP by 品预算 vs 商智对账、未猜测映射；POP 店铺级对账可用（D=0，券前=券后）。按 Owner 既有口径 POP 两店仅店铺目标，故不影响 POP 店铺目标，但影响 POP by 品分析与后续映射。<br><b>可选方案：</b>①<b>推荐</b> 先确认 POP 两店维持仅店铺层、by 品留空不纳入自动对账/不摊派；待 GAP-11 的 ERP 映射规则落地后再统一补 POP by 品对账。优：零阻塞、与既有目标口径一致；劣：POP by 品分析延后；下游：POP 店铺目标不变；成本：低。② 业务在附件 `03_GAP-08_POP预算表SKU`（49 行，含 J/K/L/D/券前，右侧待填列）填写/确认品名→京东 SKU 编码，数据运营据此与 `04_POP商智SKU明细`（336 行）对照重算 POP by 品对账。优：准确可下钻；劣：需业务投入；下游：补全后重算；成本：中。③ 按 ERP 名称/商品规格标准化匹配规则自动匹配，未命中单列人工复核。优：与自营 ERP 口径统一、减少手工；劣：需先定标准化/同名词规则，仍有未命中；下游：依赖 GAP-11 ERP 口径；成本：中。<br><b>需 Owner 拍板的准确规则：</b>GAP-08 取 ①/②/③ 哪种；是否授权数据运营按 ERP 名称生成 POP 品名候选匹配清单供业务审核；未命中行是否单列不摊派。</div>
-        <div class="meta"><span class="due">截止：立即（阻断 LC-7479 闭环与后续放行）</span><span class="def">默认：POP 仅店铺层、by 品留空不猜测；未命中单列</span></div>
+        <div class="card-top"><span class="code">LC-7479</span><span class="badge hot">紧急</span><span class="badge ruleb">口径/匹配规则</span><span class="badge">数据运营</span></div>
+        <div class="card-title">GAP-08 / GAP-11 SKU→ERP 产品映射方案拍板（A–E）</div>
+        <div class="act"><b>问题与影响：</b>Owner 提议在京准通映射表加 ERP 产品名称/产品线两列并先补齐缺失 SKU；数据运营核对后确认：现有 `映射关系表2612` 常规表是京准通口径，命名与 ERP 差异大（自营 75 个可比 SKU 中名称一致 4/75、品线 1/75、规格 9/75），当前 v2 的 by 品是京准通口径、不是 ERP 口径。商智 549 个店铺×SKU 行中 213 行未映射（47 行有成交）；POP 预算表 49 行为品名文本无编码、商智 POP 336 行中 167 行未映射（40 行有成交），商智「货号」列全空；POP ERP 有 75 个物料，预算表 POP 物品code 命中 31/49、ERP 名称命中 25/49。<br><b>可选方案：</b>①<b>推荐（数据运营已给 3 步方案）</b> 建唯一 ERP 口径主表（扩展映射表常规表或另建主表；主键=店铺+京东SKU编码；字段含经营模式、ERP物品code/名称/产品线/TOB分类、规格口味入数、组合装规则、特殊标记、生效期、版本、确认人；原京准通列保留辅助）→ 自营先按预算表 ERP 字段回填（可回填约 80 行）、POP 与 213 未映射生成候选+置信度+冲突项（全部待确认，不自动生效）→ 按 ERP名称+产品线聚合重算并校验。优：统一 ERP 口径、可审核可追溯不猜测；劣：需 Owner 拍板 A–E + POP 京东SKU↔ERP物料编码需业务/ERP补；下游：重算 LC-7479，LC-7480/7481 后续重算；成本：中。②业务/ERP 直接提供完整「京东SKU↔ERP物品code/名称/产品线」导出 + POP 物料编码对应；优：最权威最快；劣：依赖业务/IT 导出可能延期；下游：可立即重算；成本：低-中。③维持现有京准通映射表口径、仅补 SKU 行不做 ERP 统一；优：零改动；劣：与预算表/ERP 命名不一致、无法实现三源统一 by 品；下游：不满足 ERP 口径要求；成本：低（不推荐）。<br><b>需 Owner 拍板的准确规则（5 件事）：</b>A. 是否以「ERP名称+ERP物品code+ERP产品线」为统一产品主键（映射表当前命名与 ERP 差异大）；B. 同产品多口味/多规格是否默认归为同一 ERP 产品（口味/规格保留为 SKU 属性）；C. 组合装/礼盒取「整盒归指定 ERP 主产品」还是「拆子 SKU 按数量/比例分摊（需组成清单）」；D. 临期/清仓/赠品/源头直发归原 ERP 产品并打标是否认可；E. POP 京东SKU编码↔ERP物料编码由 ERP 导出还是业务补，映射表是否允许扩展字段或另建主表。<br>附件：《LC-7479_映射口径核对与ERP方案_供审核.xlsx》（00 结论与解决方案 / 01 自营映射表vsERP对照 / 02 自营商智SKU_ERP回填覆盖 / 03 POP预算表vsPOP_ERP）与《LC-7479_SKU-ERP产品映射模板+待审核清单.xlsx》。</div>
+        <div class="meta"><span class="due">截止：立即（阻断 LC-7479 闭环与后续放行）</span><span class="def">默认：不擅自改 v2 by 品口径、未映射不补 0 不估算；方向确认后数据运营先出候选映射草稿供您审核</span></div>
       </a>
       <a class="card paused" href="https://mission.lechun.cc/lechun/issues/01a2a128-35f6-75c7-984f-fc40ba4eb0f7" target="_blank" rel="noopener">
         <div class="card-top"><span class="code">LC-7481</span><span class="badge pauseb">闸门暂停</span><span class="badge ruleb">口径/审批</span><span class="badge">策略优化</span></div>
@@ -130,8 +124,8 @@ footer a:hover{text-decoration:underline}
       <a class="card paused" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
         <div class="card-top"><span class="code">LC-7479</span><span class="code">LC-7481</span><span class="code">LC-7480</span><span class="badge pauseb">闸门暂停</span><span class="badge ruleb">口径</span></div>
         <div class="card-title">11 月 by 品销售基数 + 券前/券后/单量口径</div>
-        <div class="act"><b>问题与影响：</b>LC-7481 v2 暂用预算表 T/U（券后）作 11 月 by 品基数；LC-7479 v2 已补商智 11 月 MTD（11/1–11/25，25/30 天，×30/25 外推）SKU 级（券前 GMV、成交商品件数）；两套基数 POP 差异较大；商智为券前、预算表 L/D 为券后；商品明细成交单量不可跨 SKU 加总（数据运营 15:51 已澄清 GAP-10 不需 Owner 映射，SKU→产品对应 GAP-11/08）。<br><b>可选方案：</b>①推荐 自营三店以商智 11 月 MTD by 品（券前→按 D 折券后→×30/25）为权威基数，POP 维持店铺层；预算表 T/U 仅校验；优：与商智/店铺 GMV 一致可下钻，劣：需重算 v2.1 依赖映射；下游 LC-7481/7480 重算；成本中。②统一用预算表 T/U（券后）：优零改动同源；劣 POP 偏差大、非商智口径；成本低。③全部以商智 SKU 级 + 映射汇总：优统一可下钻；劣依赖 GAP-11 映射完成；成本高。<br><b>需 Owner 拍板：</b>基数取 ①/②；是否固化“券前=商智、券后=预算表 L（按 D 折算）”“店铺级单量用交易概况、单品用成交商品件数”。<br>状态：数据运营已提供两套数据，尚未给方案对比/成本；<b>【待 Agent 补方案】</b>催办：数据运营（LC-7479）、策略优化（LC-7481），但已按闸门暂停待放行。</div>
-        <div class="meta"><span class="due">待 LC-7479 闭环放行后处理</span><span class="def">默认：暂维持 T/U 标注、POP 仅店铺层；不阻塞 LC-7479 闭环</span></div>
+        <div class="act"><b>问题与影响：</b>LC-7481 v2 暂用预算表 T/U（券后）作 11 月 by 品基数；LC-7479 v2 已补商智 11 月 MTD（11/1–11/25，25/30 天，×30/25 外推）SKU 级（券前 GMV、成交商品件数）；两套基数 POP 差异较大；商智为券前、预算表 L/D 为券后；数据运营 16:09 已明确当前 v2 的 by 品是京准通映射表口径、不是 ERP 口径，待 LC-7479 的 ERP 主数据映射确认后需重算 ERP 口径 by 品；GAP-10 已澄清为成交单量口径、无需映射。<br><b>可选方案：</b>①推荐 自营三店以商智 11 月 MTD by 品（券前→按 D 折券后→×30/25）为权威基数，POP 维持店铺层；预算表 T/U 仅校验；优：与商智/店铺 GMV 一致可下钻，劣：需重算 v2.1 依赖 ERP 映射；下游 LC-7481/7480 重算；成本中。②统一用预算表 T/U（券后）：优零改动同源；劣 POP 偏差大、非商智口径；成本低。③全部以商智 SKU 级+ERP 映射汇总：优统一可下钻；劣依赖 LC-7479 映射完成；成本高。<br><b>需 Owner 拍板：</b>基数取 ①/②；是否固化“券前=商智、券后=预算表 L（按 D 折算）”“店铺级单量用交易概况、单品用成交商品件数”。<br>状态：数据运营已澄清口径；本项随顺序闸门暂停，待 LC-7479 ERP 口径确定/逐项放行后由策略优化补正式方案对比并重算。</div>
+        <div class="meta"><span class="due">待 LC-7479 闭环放行后处理</span><span class="def">默认：暂维持 T/U 标注、POP 仅店铺层；待 ERP 口径确认后重算</span></div>
       </a>
       <a class="card paused" href="https://mission.lechun.cc/lechun/issues/01a2a128-0ce8-7ce4-86ad-be43cfc684b9" target="_blank" rel="noopener">
         <div class="card-top"><span class="code">LC-7479</span><span class="code">LC-7481</span><span class="badge ruleb">口径选版</span></div>
@@ -241,7 +235,7 @@ footer a:hover{text-decoration:underline}
   </div>
 
   <footer>
-    只读汇总自 <a href="https://mission.lechun.cc/lechun/issues/01a2a183-ea7f-73e3-9e19-f3283ed605d4" target="_blank" rel="noopener">LC-7505 Owner 待决策提醒（16:00 更新）</a> · 点击卡片跳转对应任务（MissionOS 需登录）· 具体数值与方案明细以对应任务评论/附件为准 · 本看板每 30 分钟随提醒同步
+    只读汇总自 <a href="https://mission.lechun.cc/lechun/issues/01a2a183-ea7f-73e3-9e19-f3283ed605d4" target="_blank" rel="noopener">LC-7505 Owner 待决策提醒（16:30 更新）</a> · 点击卡片跳转对应任务（MissionOS 需登录）· 具体数值与方案明细以对应任务评论/附件为准 · 本看板每 30 分钟随提醒同步
   </footer>
 </div>
 <script>
